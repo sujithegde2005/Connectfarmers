@@ -8,6 +8,8 @@ import FarmerCard from '@/components/customer/FarmerCard';
 import { Star, ShieldCheck, MapPin, ShoppingBag, Check, ArrowLeft, Truck, Sprout, Sparkles } from 'lucide-react';
 import { formatPrice } from '@/lib/utils';
 
+export const dynamic = 'force-dynamic';
+
 export default function ProductDetailPage() {
   const params = useParams();
   const router = useRouter();
