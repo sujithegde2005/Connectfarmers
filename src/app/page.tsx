@@ -7,7 +7,7 @@ import FarmerCard from '@/components/customer/FarmerCard';
 import { prisma } from '@/lib/prisma';
 import { Sprout, ShieldCheck, Heart, ArrowRight, Truck, Award, Users, Search, CheckCircle2, ChevronRight } from 'lucide-react';
 
-export const revalidate = 60; // ISR 60s
+export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
   // Fetch Featured Products, Categories, Farmers, and Seasonal Items
