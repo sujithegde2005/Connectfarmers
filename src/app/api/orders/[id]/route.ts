@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSessionUser } from '@/lib/auth';
-import { OrderStatus } from '@prisma/client';
 
 export async function GET(
   request: NextRequest,
@@ -62,7 +61,8 @@ export async function PUT(
     const body = await request.json();
     const { status } = body;
 
-    if (!status || !Object.values(OrderStatus).includes(status)) {
+    const VALID_ORDER_STATUSES = ['PENDING', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED', 'REFUNDED'];
+    if (!status || !VALID_ORDER_STATUSES.includes(status)) {
       return NextResponse.json({ error: 'Valid order status is required' }, { status: 400 });
     }
 

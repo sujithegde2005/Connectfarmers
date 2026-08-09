@@ -2,7 +2,8 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { cookies } from 'next/headers';
 import { prisma } from './prisma';
-import { Role } from '@prisma/client';
+
+export type Role = 'CUSTOMER' | 'FARMER' | 'ADMIN';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'connectfarmer-fallback-secret-2026';
 const COOKIE_NAME = 'cf_session';
@@ -11,7 +12,7 @@ export interface UserSessionPayload {
   id: string;
   email: string;
   fullName: string;
-  role: Role;
+  role: Role | string;
   farmerProfileId?: string | null;
 }
 
@@ -79,7 +80,7 @@ export async function getCurrentUserWithDetails() {
 
 export async function requireRole(allowedRoles: Role[]) {
   const session = await getSessionUser();
-  if (!session || !allowedRoles.includes(session.role)) {
+  if (!session || !allowedRoles.includes(session.role as Role)) {
     return null;
   }
   return session;
